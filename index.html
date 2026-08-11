@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Groove Park İzmir | Profesyonel Bateri ve Bas Gitar Dersleri</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #131c2e;
+            --accent: #f59e0b;
+            --accent-glow: rgba(245, 158, 11, 0.3);
+            --whatsapp-color: #25d366;
+            --instagram-color: #e1306c;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .cta-btn {
+            background: var(--whatsapp-color);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 0 20px rgba(37, 211, 102, 0.3);
+            font-size: 0.95rem;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px var(--whatsapp-color);
+        }
+
+        .hero-section {
+            display: flex;
+            min-height: 100vh;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 160px 20px 80px;
+            background: radial-gradient(circle at center, rgba(245, 158, 11, 0.08) 0%, transparent 70%);
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 800;
+            margin-bottom: 24px;
+            line-height: 1.1;
+            letter-spacing: -1px;
+        }
+
+        .hero-content h1 span {
+            color: var(--accent);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+        }
+
+        .section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 60px;
+            letter-spacing: -0.5px;
+        }
+
+        .section-title span {
+            color: var(--accent);
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 20px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(245, 158, 11, 0.3);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* Galeri Alanı Stilleri */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-item {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            border-color: rgba(245, 158, 11, 0.3);
+        }
+
+        .gallery-img-container {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            background: #000;
+            position: relative;
+        }
+
+        .gallery-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover .gallery-img-container img {
+            transform: scale(1.05);
+        }
+
+        .gallery-info {
+            padding: 20px;
+        }
+
+        .gallery-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .gallery-info p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .equipment-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .equipment-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+        }
+
+        .equipment-list li::before {
+            content: "🥁";
+            margin-right: 10px;
+        }
+
+        .contact-box {
+            max-width: 600px; 
+            margin: 0 auto; 
+            text-align: center;
+        }
+
+        .social-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-whatsapp { background-color: var(--whatsapp-color); }
+        .btn-instagram { background-color: var(--instagram-color); }
+        .btn-map { background-color: var(--accent); color: #000; }
+
+        footer {
+            background: #070a12;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">GROOVE PARK <span>İZMİR</span></a>
+            <a href="https://wa.me/905442664590" target="_blank" class="cta-btn">
+                <span>WhatsApp İletişim</span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>Müziği Hisset, <span>Ritimle Yaşa</span></h1>
+                <p>İzmir'in profesyonel bateri ve bas gitar stüdyosunda; her yaş ve seviyeye uygun, kişiye özel, teknik altyapısı güçlü birebir müzik eğitimi.</p>
+                <a href="https://wa.me/905442664590" target="_blank" class="cta-btn" style="padding: 15px 35px; font-size: 1.1rem;">Hemen WhatsApp'tan Ders Planı Oluştur</a>
+            </div>
+        </section>
+
+        <section class="section" id="egitim">
+            <h2 class="section-title">Neden <span>Groove Park?</span></h2>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Kişiye Özel Yaklaşım</h3>
+                    <p>İster tamamen sıfırdan başlayın ister sahne altyapınızı güçlendirin; öğrencinin hızına, tarzına ve hedeflerine göre şekillenen özel müfredat.</p>
+                </div>
+                <div class="card">
+                    <h3>Güçlü Teknik & Disiplin</h3>
+                    <p>Müziğin eğlenceli ruhunu kaybetmeden; rudiments, koordinasyon, dinamik kontrol ve click eşliğinde kusursuz zamanlama eğitimi.</p>
+                </div>
+                <div class="card">
+                    <h3>Profesyonel Ekipmanlar</h3>
+                    <p>Simülasyonlardan uzak; doğrudan gerçek ton ve hissi veren üst düzey stüdyo donanımlarıyla birebir pratik yapma imkânı.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stüdyo & Dersler Galeri Bölümü -->
+        <section class="section" id="galeri" style="background: rgba(255,255,255,0.01);">
+            <h2 class="section-title">Stüdyo ve <span>Ders Ortamı</span></h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-img-container">
+                        <img src="1000028764.png" alt="Bateri Dersleri Birebir Özel Dersler" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?auto=format&fit=crop&w=800&q=80';">
+                    </div>
+                    <div class="gallery-info">
+                        <h4>Birebir Özel Dersler</h4>
+                        <p>Kişiye özel ritim ve teknik odaklı interaktif çalışma ortamı.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-img-container">
+                        <img src="1000028580.webp" alt="Profesyonel Elektronik Davul Seti" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1543635052-870d4d7328bf?auto=format&fit=crop&w=800&q=80';">
+                    </div>
+                    <div class="gallery-info">
+                        <h4>Donanımlı Set Yerleşimi</h4>
+                        <p>Üst düzey padler, ziller ve click altyapısı ile kusursuz çalışma imkânı.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-img-container">
+                        <img src="1000027504.jpg" alt="Günün Bateristi Stüdyo Atmosferi" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=800&q=80';">
+                    </div>
+                    <div class="gallery-info">
+                        <h4>Günün Bateristi Köşesi</h4>
+                        <p>Akustik yalıtımlı, neon ışıklandırmalı ve ilham verici stüdyo atmosferi.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="ekipmanlar">
+            <h2 class="section-title">Stüdyo <span>Donanımı</span></h2>
+            <div class="grid-3" style="max-width: 800px; margin: 0 auto;">
+                <div class="card" style="grid-column: span 3;">
+                    <h3>Premium Ses ve Set Kalitesi</h3>
+                    <p>Derslerimizde maksimum ton kalitesi ve profesyonel ses seviyeleri sunan birinci sınıf ekipmanlar kullanıyoruz:</p>
+                    <ul class="equipment-list">
+                        <li>Gretsch 7 Parçalı Davul Seti</li>
+                        <li>Fender Jazz Bass</li>
+                        <li>Hartke Amfi Sistemleri</li>
+                        <li>Akustik ve Elektronik Bateri Alternatifleri</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="iletisim" style="background: rgba(255,255,255,0.01);">
+            <h2 class="section-title">İletişim & <span>Konum</span></h2>
+            <div class="card contact-box">
+                <h3>Groove Park Bateri Stüdyosu</h3>
+                <p style="margin: 20px 0;">İzmir'de profesyonel stüdyo ortamında birebir bateri ve bas gitar dersleri için bizimle iletişime geçin, ilk groove'unuzu birlikte atalım.</p>
+                <p style="color: var(--accent); font-weight: 700; font-size: 1.1rem; margin-bottom: 20px;">İzmir / Türkiye</p>
+                
+                <div class="social-buttons">
+                    <a href="https://wa.me/905442664590" target="_blank" class="social-btn btn-whatsapp">WhatsApp ile Yaz</a>
+                    <a href="https://instagram.com/groove_park_bateri_dersi" target="_blank" class="social-btn btn-instagram">Instagram Takip Et</a>
+                    <a href="https://maps.app.goo.gl/6jmV463DHZtBK6oJ7" target="_blank" class="social-btn btn-map">Haritada Gör</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Groove Park İzmir Bateri Stüdyosu. Tüm hakları saklıdır.</p>
+    </footer>
+
+</body>
+</html> 
+
